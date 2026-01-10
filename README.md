@@ -4,7 +4,6 @@ Autor: Martin Mareš
 
 ---
 
-Co jsem dělal
 V projektu jsem vytvořil dvě tabulky a SQL dotazy, které ukazují, jak se mění mzdy a ceny potravin v České republice a jak se ČR porovnává s dalšími evropskými státy.
 
 ---
