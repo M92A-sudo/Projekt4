@@ -1,53 +1,196 @@
-Projekt: Projekt z SQL
+# Projekt z SQL – Analýza mezd a cen potravin v ČR
 
-Autor: Martin Mareš
+**Autor:** Martin Mareš  
 
----
+Cílem projektu je analyzovat vývoj mezd, cen potravin a vliv makroekonomických ukazatelů v České republice v letech 2006–2018.  
+Výsledky vycházejí ze dvou vytvořených tabulek:
 
-V projektu jsem vytvořil dvě tabulky a SQL dotazy, které ukazují, jak se mění mzdy a ceny potravin v České republice a jak se ČR porovnává s dalšími evropskými státy.
+- `t_martin_mares_project_sql_primary_final`
+- `t_martin_mares_project_sql_secondary_final`
 
----
-
-Hlavní výsledky
-
-1. Mzdy podle odvětví:
-Všechna odvětví zaznamenala růst mezd mezi prvním a posledním rokem dat.  
-Nejvyšší mzdy jsou v odvětví Peněžnictví a pojišťovnictví (asi 54 883 Kč).  
-Nejnižší mzdy jsou v odvětví Ubytování a stravování (asi 11 674 Kč).  
-Trend pro všechna odvětví je Roste.
-
-2. Dostupnost potravin:
-V roce 2006 si lidé mohli koupit:
-Mléko polotučné pasterované – asi 48 litrů za 1000 Kč  
-Chléb konzumní kmínový – asi 41 kg za 1000 Kč
-
-V roce 2018 si lidé mohli koupit:
-Mléko polotučné pasterované – asi 69 litrů za 1000 Kč  
-Chléb konzumní kmínový – asi 62 kg za 1000 Kč
-
-Dostupnost potravin se tedy zlepšila.
-
-3. Kategorie potravin:
-Nejpomaleji zdražoval cukr krystalový (dokonce mírně zlevňoval asi -1,92 % meziročně).
-
-4. Roky s rychlejším růstem cen než mezd:
-V datech žádný rok nebyl, kdy by ceny potravin rostly rychleji než mzdy (více než 10 %).
-
-5. Vliv HDP:
-Vyšší HDP má určitý vliv na mzdy a ceny potravin, ale ne vždy se projeví okamžitě.  
-Některá pole HDP nebo cen jsou prázdná, takže ne vždy máme kompletní data.
+Na základě těchto tabulek byly pomocí SQL dotazů zodpovězeny následující výzkumné otázky.
 
 ---
 
-Poznámky k datům
-
-Některé hodnoty chyběly (NULL), například ceny některých potravin v určitých letech.  
-Některé roky nemají kompletní data (např. chybí některá odvětví nebo ceny některých potravin).  
-Přesto tabulky poskytují přehled o hlavních trendech a dají se použít pro další analýzu.
+# Výzkumné otázky a výsledky
 
 ---
 
-Závěr
+## Q1: Rostou v průběhu let mzdy ve všech odvětvích, nebo v některých klesají?
 
-Mzdy rostou ve všech odvětvích a dostupnost potravin se zlepšuje podle růstu mezd a cen.  
-Tabulky a SQL dotazy umožňují zjistit, jak se situace měnila mezi lety a jak se ČR porovnává s dalšími evropskými státy.
+### Použitý přístup
+Byly vypočteny průměrné mzdy za jednotlivá odvětví a roky. Pomocí meziročního porovnání bylo určeno, zda mzda:
+
+- rostla  
+- klesala  
+- stagnovala  
+
+Výsledky jsou hodnoceny **meziročně**, nikoliv pouze porovnáním prvního a posledního roku.
+
+### Zjištění
+
+- V dlouhodobém horizontu (2006–2018) **mzdy vzrostly ve všech sledovaných odvětvích**.
+- Při meziročním pohledu však:
+  - v některých letech došlo k **poklesu mezd u více odvětví současně**,
+  - zejména kolem let **2009–2013**, což souvisí s ekonomickou krizí.
+
+### Meziroční rozpad
+
+- **Rok s největším počtem poklesů mezd:** 2013  
+- Poklesy se týkaly zejména odvětví:
+  - stavebnictví  
+  - průmysl  
+  - obchod a služby  
+
+### Extrémy mezd
+
+- **Nejvyšší průměrné mzdy:**  
+  **Informační a komunikační činnosti** (cca 56 000 Kč)
+
+- **Nejnižší průměrné mzdy:**  
+  **Ubytování a stravování** (cca 11 600 Kč)
+
+### Závěr Q1
+
+- Mzdy nerostly rovnoměrně každý rok.
+- Existovala období, kdy mzdy v řadě odvětví meziročně klesaly.
+- Přesto v celém sledovaném období došlo ke zvýšení mezd ve všech odvětvích.
+
+---
+
+## Q2: Kolik je možné si koupit litrů mléka a kilogramů chleba za první a poslední srovnatelné období?
+
+### Použitý přístup
+
+Byla porovnána:
+
+- průměrná mzda
+- průměrná cena mléka a chleba
+
+v prvním (2006) a posledním (2018) dostupném roce.
+
+Současně byla posuzována **reálná kupní síla mzdy**, nikoliv pouze samotné ceny.
+
+### Výsledky
+
+#### Rok 2006
+- Mléko: cca **48 litrů / 1 000 Kč**
+- Chléb: cca **41 kg / 1 000 Kč**
+
+#### Rok 2018
+- Mléko: cca **69 litrů / 1 000 Kč**
+- Chléb: cca **62 kg / 1 000 Kč**
+
+### Závěr Q2
+
+- Kupní síla mezd se v čase **zvýšila**.
+- Růst mezd byl vyšší než růst cen mléka a chleba.
+- Za stejnou část mzdy bylo v roce 2018 možné koupit výrazně více potravin než v roce 2006.
+
+---
+
+## Q3: Která kategorie potravin zdražuje nejpomaleji?
+
+### Použitý přístup
+
+Byl vypočten průměrný meziroční procentuální růst cen pro každou potravinovou kategorii.
+
+Výsledky byly zaokrouhleny na dvě desetinná místa.
+
+### Výsledek
+
+- **Nejpomaleji zdražující kategorie:**  
+  **Cukr krystalový**
+
+- Průměrná meziroční změna ceny:  
+  **−0,09 %**
+
+To znamená, že cukr v dlouhodobém průměru **mírně zlevňoval**.
+
+### Závěr Q3
+
+- Ne všechny potraviny zdražují.
+- U některých položek dochází ke stagnaci nebo dokonce k poklesu cen.
+
+---
+
+## Q4: Existuje rok, kdy ceny potravin rostly výrazně rychleji než mzdy (více než 10 %)?
+
+### Použitý přístup
+
+Byl porovnán:
+
+- meziroční růst cen potravin
+- meziroční růst mezd
+
+a sledován jejich rozdíl.
+
+### Výsledky
+
+V žádném sledovaném roce **nepřesáhl rozdíl 10 %**.
+
+Nejvyšší rozdíl byl zaznamenán v roce:
+
+- **2013**
+  - ceny potravin: +5,55 %
+  - mzdy: −1,56 %
+  - rozdíl: cca **7,11 %**
+
+### Závěr Q4
+
+- V žádném roce ceny potravin nerostly o více než 10 % rychleji než mzdy.
+- Nejblíže této hranici byl rok 2013, kdy mzdy dokonce klesaly.
+
+---
+
+## Q5: Má výška HDP vliv na mzdy a ceny potravin?
+
+### Použitý přístup
+
+Byl porovnán vývoj:
+
+- HDP České republiky
+- průměrné mzdy
+- průměrné ceny potravin
+
+ve stejných letech.
+
+### Pozorování
+
+- V letech silného růstu HDP (např. 2015–2017):
+  - docházelo k výraznému růstu mezd,
+  - ceny potravin rostly pomaleji než mzdy.
+
+- V období poklesu HDP (2009):
+  - růst mezd zpomalil,
+  - ceny potravin stagnovaly nebo klesaly.
+
+### Závěr Q5
+
+- Mezi HDP a mzdami existuje **pozitivní vztah**.
+- Vliv HDP se však:
+  - neprojevuje vždy okamžitě,
+  - často se projeví až s časovým zpožděním.
+- Vztah k cenám potravin je slabší než k mzdám.
+
+---
+
+# Poznámky k datům
+
+- Některé hodnoty obsahují **NULL**, zejména:
+  - ceny potravin v některých letech,
+  - neúplná data u vybraných odvětví.
+- Ne všechna odvětví jsou zastoupena ve všech letech.
+- Výsledky proto hodnotí **dlouhodobé trendy**, nikoliv absolutní přesné částky.
+
+---
+
+# Závěrečné shrnutí
+
+- Mzdy v ČR dlouhodobě rostou, ale v jednotlivých letech mohou i klesat.
+- Kupní síla obyvatel se ve sledovaném období zvýšila.
+- Nejpomaleji zdražující potravinou je cukr krystalový.
+- Neexistuje rok, kdy by ceny potravin rostly o více než 10 % rychleji než mzdy.
+- HDP má významný vliv především na mzdy, méně již na ceny potravin.
+
+Projekt potvrzuje, že ekonomický růst se do mezd promítá výrazněji než do cen potravin.
