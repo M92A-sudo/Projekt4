@@ -64,28 +64,42 @@ Výsledky jsou hodnoceny **meziročně**, nikoliv pouze porovnáním prvního a 
 
 Byla porovnána:
 
-- průměrná mzda
+- průměrná mzda,
+- minimální a maximální mzda,
 - průměrná cena mléka a chleba
 
 v prvním (2006) a posledním (2018) dostupném roce.
 
-Současně byla posuzována **reálná kupní síla mzdy**, nikoliv pouze samotné ceny.
+Výsledkem je počet kilogramů chleba a litrů mléka, které si může člověk koupit za jednu měsíční mzdu.
 
 ### Výsledky
 
 #### Rok 2006
-- Mléko: cca **48 litrů / 1 000 Kč**
-- Chléb: cca **41 kg / 1 000 Kč**
+
+| Potravina | Průměrná mzda | Nejnižší mzda | Nejvyšší mzda |
+|----------|----------------|----------------|----------------|
+| Chléb | 1313 kg | 724 kg | 2483 kg |
+| Mléko | 1466 l | 808 l | 2772 l |
 
 #### Rok 2018
-- Mléko: cca **69 litrů / 1 000 Kč**
-- Chléb: cca **62 kg / 1 000 Kč**
+
+| Potravina | Průměrná mzda | Nejnižší mzda | Nejvyšší mzda |
+|----------|----------------|----------------|----------------|
+| Chléb | 1365 kg | 795 kg | 2340 kg |
+| Mléko | 1670 l | 972 l | 2862 l |
+
+### Interpretace
+
+- U obou sledovaných potravin došlo ke zvýšení množství, které je možné si za mzdu koupit.
+- Nejvýraznější nárůst je patrný u mléka.
+- Rozdíl mezi nejnižší a nejvyšší mzdou je velmi výrazný a ukazuje významné rozdíly v kupní síle obyvatel.
 
 ### Závěr Q2
 
-- Kupní síla mezd se v čase **zvýšila**.
-- Růst mezd byl vyšší než růst cen mléka a chleba.
-- Za stejnou část mzdy bylo v roce 2018 možné koupit výrazně více potravin než v roce 2006.
+Kupní síla mezd se v období 2006–2018 zvýšila.
+
+Přestože ceny potravin rostly, růst mezd byl rychlejší, což vedlo k tomu, že si lidé mohli v roce 2018 za svou mzdu koupit více základních potravin než v roce 2006.
+
 
 ---
 
